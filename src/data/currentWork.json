@@ -1,0 +1,14 @@
+{
+  "title": { "en": "🚧 Currently Working On", "ja": "🚧 現在取り組み中" },
+  "empty": { "en": "No active projects right now. Taking a break! ☕", "ja": "現在アクティブなプロジェクトはありません。休憩中！☕" },
+  "projects": [
+    {
+      "title": "Portfolio Website",
+      "type": "personal",
+      "description": "Building my developer portfolio with a VS Code-inspired theme.",
+      "tech": ["React", "TypeScript", "Tailwind CSS"],
+      "status": "in-progress",
+      "updatedOn": "2026-07-30"
+    }
+  ]
+}

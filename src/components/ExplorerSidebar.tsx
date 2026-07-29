@@ -1,93 +1,138 @@
-interface FileEntry {
+import { useState } from 'react';
+
+export type PageId = 'home' | 'how-i-work';
+
+export interface SectionItem {
+  id: string;
   label: string;
-  sectionId: string;
+  icon: string;
 }
 
-const files: FileEntry[] = [
-  { label: 'Hero.tsx', sectionId: 'hero' },
-  { label: 'GitHubCard.tsx', sectionId: 'github' },
-  { label: 'TechStack.tsx', sectionId: 'skills' },
-  { label: 'Experience.tsx', sectionId: 'experience' },
-  { label: 'Education.tsx', sectionId: 'education' },
-  { label: 'Achievements.tsx', sectionId: 'achievements' },
-  { label: 'ProjectCard.tsx', sectionId: 'projects' },
-  { label: 'CurrentWork.tsx', sectionId: 'current-work' },
-  { label: 'ContactCard.tsx', sectionId: 'contact' },
-];
-
-const outline: FileEntry[] = [
-  { label: 'Hero', sectionId: 'hero' },
-  { label: 'GitHub', sectionId: 'github' },
-  { label: 'Skills', sectionId: 'skills' },
-  { label: 'Experience', sectionId: 'experience' },
-  { label: 'Projects', sectionId: 'projects' },
-  { label: 'Education', sectionId: 'education' },
-  { label: 'Achievements', sectionId: 'achievements' },
-  { label: 'Current Work', sectionId: 'current-work' },
-  { label: 'Contact', sectionId: 'contact' },
+export const homeSections: SectionItem[] = [
+  { id: 'hero', label: 'hero.tsx', icon: '🏠' },
+  { id: 'about', label: 'about.tsx', icon: '📄' },
+  { id: 'skills', label: 'techStack.tsx', icon: '🛠️' },
+  { id: 'experience', label: 'experience.tsx', icon: '💼' },
+  { id: 'education', label: 'education.tsx', icon: '🎓' },
+  { id: 'achievements', label: 'achievements.tsx', icon: '🏆' },
+  { id: 'projects', label: 'projects.tsx', icon: '📦' },
 ];
 
 interface Props {
+  activePage: PageId;
   activeSection: string;
-  onNavigate: (sectionId: string) => void;
+  onPageChange: (page: PageId) => void;
+  onSectionNavigate: (sectionId: string) => void;
+  onClose?: () => void;
 }
 
-export default function ExplorerSidebar({ activeSection, onNavigate }: Props) {
-  return (
-    <div className="w-64 shrink-0 border-r border-border bg-sidebar overflow-y-auto hidden lg:block">
-      <div className="px-3 py-2 text-[11px] tracking-wider text-dim">EXPLORER</div>
+export default function ExplorerSidebar({
+  activePage,
+  activeSection,
+  onPageChange,
+  onSectionNavigate,
+  onClose,
+}: Props) {
+  const [srcOpen, setSrcOpen] = useState(true);
+  const [homeOpen, setHomeOpen] = useState(true);
 
-      <div className="px-2 text-[12px] select-none">
-        <div className="px-1 py-0.5">▾ HANI-PORTFOLIO</div>
-        <div className="pl-3">
-          <div className="py-0.5">▾ src</div>
-          <div className="pl-3 text-dim space-y-0.5">
-            <div>▸ assets</div>
-            <div>▾ components</div>
-            <div className="pl-3 space-y-0.5">
-              {files.map((f) => (
+  const handleSectionClick = (sectionId: string) => {
+    onSectionNavigate(sectionId);
+    if (window.innerWidth < 768 && onClose) {
+      onClose();
+    }
+  };
+
+  const handlePageClick = (page: PageId) => {
+    onPageChange(page);
+    if (window.innerWidth < 768 && onClose) {
+      onClose();
+    }
+  };
+
+  return (
+    <>
+      {/* Mobile overlay backdrop */}
+      <div
+        className="fixed inset-0 bg-black/50 z-40 md:hidden"
+        onClick={onClose}
+      />
+
+      {/* Sidebar */}
+      <div className="fixed left-11 top-9 bottom-0 w-60 z-50 md:relative md:left-auto md:top-auto md:bottom-auto md:z-auto shrink-0 border-r border-border bg-sidebar overflow-y-auto">
+        <div className="flex items-center justify-between px-3 py-2">
+          <span className="text-[11px] tracking-wider text-dim">EXPLORER</span>
+          <button
+            onClick={onClose}
+            className="md:hidden text-dim hover:text-main text-[14px]"
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="px-2 text-[12px] select-none">
+          <div className="px-1 py-0.5 font-medium">▾ HANI-PORTFOLIO</div>
+          <div className="pl-3">
+            {/* src folder */}
+            <div
+              className="py-0.5 cursor-pointer hover:text-main"
+              onClick={() => setSrcOpen(!srcOpen)}
+            >
+              {srcOpen ? '▾' : '▸'} src
+            </div>
+
+            {srcOpen && (
+              <div className="pl-3 text-dim space-y-0.5">
+                {/* Home page folder */}
                 <div
-                  key={f.label}
-                  onClick={() => onNavigate(f.sectionId)}
-                  className={`file-item rounded px-1.5 py-0.5 -ml-1.5 ${
-                    activeSection === f.sectionId ? 'active' : ''
+                  className="py-0.5 cursor-pointer hover:text-main flex items-center gap-1"
+                  onClick={() => setHomeOpen(!homeOpen)}
+                >
+                  <span>{homeOpen ? '▾' : '▸'}</span>
+                  <span
+                    className={`cursor-pointer ${activePage === 'home' ? 'text-main font-medium' : ''}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handlePageClick('home');
+                    }}
+                  >
+                    📁 home
+                  </span>
+                </div>
+
+                {homeOpen && (
+                  <div className="pl-5 space-y-0.5">
+                    {homeSections.map((s) => (
+                      <div
+                        key={s.id}
+                        onClick={() => handleSectionClick(s.id)}
+                        className={`file-item rounded px-1.5 py-1 -ml-1.5 cursor-pointer flex items-center gap-1.5 ${
+                          activePage === 'home' && activeSection === s.id ? 'active' : ''
+                        }`}
+                      >
+                        <span className="text-[10px]">{s.icon}</span>
+                        <span>{s.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* How I Work page */}
+                <div
+                  onClick={() => handlePageClick('how-i-work')}
+                  className={`file-item rounded px-1.5 py-1 -ml-1.5 cursor-pointer flex items-center gap-1.5 ${
+                    activePage === 'how-i-work' ? 'active' : ''
                   }`}
                 >
-                  {f.label}
+                  <span className="text-[10px]">⚡</span>
+                  <span>howIWork.tsx</span>
                 </div>
-              ))}
-            </div>
-            <div>▸ data</div>
-            <div className="text-main">App.tsx</div>
-            <div className="text-main">main.tsx</div>
-            <div># styles.css</div>
+              </div>
+            )}
           </div>
-          <div className="py-0.5">▸ public</div>
-          <div className="py-0.5 text-dim">.gitignore</div>
-          <div className="py-0.5 text-dim">README.md</div>
-          <div className="py-0.5 text-dim">vite.config.ts</div>
-          <div className="py-0.5 text-dim">tailwind.config.ts</div>
-          <div className="py-0.5 text-dim">tsconfig.json</div>
-          <div className="py-0.5 text-dim">package.json</div>
         </div>
       </div>
-
-      <div className="mt-4 px-3 py-2 text-[11px] tracking-wider text-dim border-t border-border">
-        OUTLINE
-      </div>
-      <div className="px-3 pb-6 text-[12px] space-y-0.5">
-        {outline.map((item) => (
-          <div
-            key={item.label}
-            onClick={() => onNavigate(item.sectionId)}
-            className={`file-item rounded px-1.5 py-1 -ml-1.5 ${
-              activeSection === item.sectionId ? 'active' : 'text-dim'
-            }`}
-          >
-            ▸ {item.label}
-          </div>
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

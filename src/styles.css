@@ -10,7 +10,6 @@ html, body, #root {
 body {
   font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
   background: var(--bg-editor);
-  transition: background-color .25s ease, color .25s ease;
 }
 
 /* ---------- Theme: Dark (default, VS Code Dark) ---------- */
@@ -98,19 +97,17 @@ body {
 }
 
 .card-hover {
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 .card-hover:hover {
-  transform: translateY(-4px);
   border-color: var(--accent-blue);
-  box-shadow: 0 10px 30px -12px rgba(0,0,0,.5);
+  box-shadow: 0 4px 16px -6px rgba(0,0,0,.3);
 }
 
 .tech-tile {
-  transition: transform .2s ease, border-color .2s ease;
+  transition: border-color .2s ease;
 }
 .tech-tile:hover {
-  transform: translateY(-3px);
   border-color: var(--accent-blue);
 }
 
@@ -137,3 +134,33 @@ body {
 .heat-3 { background: #26a641; }
 .heat-4 { background: #39d353; }
 [data-theme='light'] .heat-0 { background: #ebedf0; }
+
+
+/* Scrollbar thin for horizontal scroll areas */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Note window body - theme aware */
+.note-body {
+  background: var(--bg-editor);
+}
+
+/* Ensure minimum tap targets on mobile */
+@media (max-width: 640px) {
+  .file-item {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Smooth text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

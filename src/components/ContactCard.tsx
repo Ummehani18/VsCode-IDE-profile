@@ -1,22 +1,32 @@
-import { Mail, Github, Linkedin, Link2, ExternalLink } from 'lucide-react';
-import { contactLinks } from '../data/contact';
+import { Mail, Github, Linkedin, Instagram, ExternalLink, AtSign, Globe, Pen } from 'lucide-react';
+import { useI18n, Lang } from '../i18n';
+import contactData from '../data/contact.json';
+
+type LangStr = { en: string; ja: string };
+const get = (obj: LangStr, lang: Lang) => obj[lang];
 
 const iconMap: Record<string, typeof Mail> = {
-  Email: Mail,
-  GitHub: Github,
-  LinkedIn: Linkedin,
+  mail: Mail,
+  github: Github,
+  linkedin: Linkedin,
+  instagram: Instagram,
+  medium: Pen,
+  threads: AtSign,
+  contra: Globe,
 };
 
 export default function ContactCard() {
+  const { lang } = useI18n();
+
   return (
     <div className="rounded-lg border border-border p-4">
       <div className="flex items-center justify-between mb-3">
-        <div className="font-semibold flex items-center gap-2">✉ Contact &amp; Socials</div>
-        <span className="text-dim text-[11px]">say hi</span>
+        <div className="font-semibold flex items-center gap-2">{get(contactData.title as LangStr, lang)}</div>
+        <span className="text-dim text-[11px]">{get(contactData.subtitle as LangStr, lang)}</span>
       </div>
       <div className="space-y-2">
-        {contactLinks.map(({ label, value, href }) => {
-          const Icon = iconMap[label] ?? Link2;
+        {contactData.links.map(({ label, value, href, icon }) => {
+          const Icon = iconMap[icon] ?? Globe;
           return (
             <a
               key={label}

@@ -1,0 +1,112 @@
+{
+  "pageTitle": {
+    "en": "How I Work",
+    "ja": "私の仕事の進め方"
+  },
+  "approach": {
+    "title": {
+      "en": "My Approach",
+      "ja": "私のアプローチ"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "label": { "en": "Understand", "ja": "理解" },
+        "description": {
+          "en": "Clarify requirements and constraints before writing code",
+          "ja": "コードを書く前に要件と制約を明確にする"
+        }
+      },
+      {
+        "step": 2,
+        "label": { "en": "Design", "ja": "設計" },
+        "description": {
+          "en": "Plan architecture and data flow, not just features",
+          "ja": "機能だけでなく、アーキテクチャとデータフローを計画する"
+        }
+      },
+      {
+        "step": 3,
+        "label": { "en": "Build", "ja": "構築" },
+        "description": {
+          "en": "Write clean, maintainable code with proper testing",
+          "ja": "適切なテストを伴う、クリーンで保守性の高いコードを書く"
+        }
+      },
+      {
+        "step": 4,
+        "label": { "en": "Deploy", "ja": "デプロイ" },
+        "description": {
+          "en": "Ship with CI/CD, containerization, and monitoring in place",
+          "ja": "CI/CD、コンテナ化、監視を整えてリリースする"
+        }
+      },
+      {
+        "step": 5,
+        "label": { "en": "Iterate", "ja": "改善" },
+        "description": {
+          "en": "Refine based on feedback and real usage",
+          "ja": "フィードバックと実際の使用に基づいて改善する"
+        }
+      }
+    ]
+  },
+  "values": {
+    "title": {
+      "en": "What I Value",
+      "ja": "私が大切にしていること"
+    },
+    "items": [
+      {
+        "en": "Clear communication over assumptions - I ask questions early rather than guessing",
+        "ja": "仮定よりも明確なコミュニケーション — 推測するのではなく早い段階で質問する"
+      },
+      {
+        "en": "Documentation as part of the deliverable, not an afterthought",
+        "ja": "ドキュメンテーションは成果物の一部であり、後付けではない"
+      },
+      {
+        "en": "Code that's maintainable by someone other than me",
+        "ja": "自分以外の誰かが保守できるコード"
+      },
+      {
+        "en": "Honest timelines - I'd rather set realistic expectations than overpromise",
+        "ja": "正直なタイムライン — 過大な約束よりも現実的な期待値を設定する"
+      }
+    ]
+  },
+  "availability": {
+    "title": {
+      "en": "Availability",
+      "ja": "対応可能時間"
+    },
+    "timezone": {
+      "en": "IST (UTC +5:30)",
+      "ja": "IST（UTC +5:30）"
+    },
+    "lines": [
+      {
+        "en": "India-based clients/teams → Standard working hours, real-time collaboration",
+        "ja": "インドのクライアント/チーム → 通常の勤務時間、リアルタイムコラボレーション"
+      },
+      {
+        "en": "International clients → Flexible overlap windows, async-friendly workflow",
+        "ja": "海外のクライアント → 柔軟な重複時間、非同期対応のワークフロー"
+      }
+    ]
+  },
+  "communication": {
+    "title": {
+      "en": "Communication",
+      "ja": "コミュニケーション"
+    },
+    "heading": {
+      "en": "I value effective, timely communication",
+      "ja": "効果的でタイムリーなコミュニケーションを大切にしています"
+    },
+    "content": {
+      "en": "Whatever channel works for you - email, call, or your preferred platform - I make sure updates and responses come on time, so the process stays smooth on both ends.",
+      "ja": "メール、電話、お好みのプラットフォーム — どのチャンネルでも対応します。更新と返信がタイムリーに届くようにし、双方にとってプロセスがスムーズに進むようにします。"
+    }
+  }
+}

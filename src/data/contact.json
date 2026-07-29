@@ -1,0 +1,13 @@
+{
+  "title": { "en": "✉ Contact & Socials", "ja": "✉ 連絡先＆ソーシャル" },
+  "subtitle": { "en": "say hi", "ja": "挨拶しよう" },
+  "links": [
+    { "label": "Email", "value": "ummehani01072002@gmail.com", "href": "mailto:ummehani01072002@gmail.com", "icon": "mail" },
+    { "label": "LinkedIn", "value": "linkedin.com/in/umme-hani", "href": "https://www.linkedin.com/in/umme-hani-7aa049231/", "icon": "linkedin" },
+    { "label": "GitHub", "value": "github.com/Ummehani18", "href": "https://github.com/Ummehani18", "icon": "github" },
+    { "label": "Contra", "value": "contra.com/umme_hani", "href": "https://contra.com/umme_hani_83un6wul?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=umme_hani_83un6wul", "icon": "contra" },
+    { "label": "Medium", "value": "@uh01072002", "href": "https://medium.com/@uh01072002", "icon": "medium" },
+    { "label": "Threads", "value": "@hanqalbit_", "href": "https://www.threads.com/@hanqalbit_", "icon": "threads" },
+    { "label": "Instagram", "value": "@hanqalbit_", "href": "https://www.instagram.com/hanqalbit_/", "icon": "instagram" }
+  ]
+}

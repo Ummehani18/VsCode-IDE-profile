@@ -1,6 +1,6 @@
 export default function Education() {
   return (
-    <div className="mt-12">
+    <div>
       <div className="text-dim text-[11px] mb-1">&lt;!-- Education --&gt;</div>
       <div className="text-lg font-semibold mb-4">🎓 Education</div>
       <div className="rounded-lg border border-border bg-panel p-4">

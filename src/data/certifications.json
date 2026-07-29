@@ -1,0 +1,9 @@
+{
+  "title": { "en": "🏆 Achievements & Certifications", "ja": "🏆 実績・認定資格" },
+  "items": [
+    { "name": "AWS Cloud Practitioner Essentials", "issuer": "AWS" },
+    { "name": "Getting Started with DevOps on AWS", "issuer": "AWS" },
+    { "name": "DevOps Professionals", "issuer": "Coursera" },
+    { "name": "Security for Professionals", "issuer": "Coursera" }
+  ]
+}
