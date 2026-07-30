@@ -10,7 +10,7 @@ export default function AudioPopup({ onClose }: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Place your audio file in public/ folder: /audio-intro-en.mp3
-  const audioSrc = '/audio-intro-en.mp3';
+  const audioSrc = import.meta.env.BASE_URL + 'audio-intro-en.mp3';
 
   const handlePlay = () => {
     if (audioRef.current) {
