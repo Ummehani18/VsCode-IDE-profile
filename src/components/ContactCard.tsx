@@ -19,12 +19,17 @@ export default function ContactCard() {
   const { lang } = useI18n();
 
   return (
-    <div className="rounded-lg border border-border p-4">
+    <div className="shrink-0 rounded-lg border border-border p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="font-semibold flex items-center gap-2">{get(contactData.title as LangStr, lang)}</div>
         <span className="text-dim text-[11px]">{get(contactData.subtitle as LangStr, lang)}</span>
       </div>
-      <div className="space-y-2">
+      {/* Internal scrolling: the heading stays put and the link list scrolls inside the card. */}
+      <div
+        className="space-y-2 max-h-[260px] overflow-y-auto overscroll-contain pr-1"
+        role="region"
+        aria-label={get(contactData.title as LangStr, lang)}
+      >
         {contactData.links.map(({ label, value, href, icon }) => {
           const Icon = iconMap[icon] ?? Globe;
           return (

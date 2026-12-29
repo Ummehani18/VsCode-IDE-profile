@@ -2,20 +2,14 @@
   "title": { "en": "💼 Experience", "ja": "💼 経験" },
   "roles": [
     {
-      "role": { "en": "Freelance Frontend Developer", "ja": "フリーランス フロントエンド開発者" },
-      "org": "3Q Cybersecurity",
-      "period": "Contract",
+      "role": { "en": "Frontend Developer — Crucible (Team Project)" },
+      "org": "Team Project",
+      "period": "~3 months",
       "points": [
-        {
-          "en": "Delivered a frontend redesign for a cybersecurity services client, rebuilding key sections in React.js and Tailwind CSS to improve visual consistency and responsiveness across devices.",
-          "ja": "サイバーセキュリティサービスのクライアント向けにフロントエンドの再設計を実施し、React.jsとTailwind CSSで主要セクションを再構築。"
-        },
-        {
-          "en": "Handled ongoing website management for an agency client, including feature updates, bug fixes, and performance improvements on a live site.",
-          "ja": "エージェンシークライアント向けのウェブサイト管理を担当し、機能アップデート、バグ修正、本番サイトのパフォーマンス改善を実施。"
-        }
+        { "en": "Set up the React/Vite frontend foundation for the platform." },
+        { "en": "Redesigned the authentication page and the team and admin login interfaces." },
+        { "en": "Redesigned the admin panel pages." }
       ],
-      "link": "https://crucible-mbw5.onrender.com/",
       "isCurrent": false
     },
     {

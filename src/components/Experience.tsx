@@ -1,9 +1,20 @@
 import { useI18n, Lang } from '../i18n';
 import expData from '../data/experience.json';
 
-type LangStr = { en: string; ja: string };
+// `ja` is optional: where no reviewed Japanese exists yet, the English text is shown.
+type LangStr = { en: string; ja?: string };
 const get = (obj: LangStr | string, lang: Lang): string =>
-  typeof obj === 'string' ? obj : (obj as LangStr)[lang];
+  typeof obj === 'string' ? obj : obj[lang] || obj.en;
+
+interface RoleData {
+  role: LangStr;
+  org: LangStr | string;
+  period: string;
+  points: LangStr[];
+  link?: string;
+  isCurrent: boolean;
+}
+const roles: RoleData[] = expData.roles;
 
 export default function Experience() {
   const { lang } = useI18n();
@@ -17,11 +28,11 @@ export default function Experience() {
         <div className="absolute top-8 left-[20px] right-[20px] h-0 border-t-2 border-dashed border-border hidden sm:block" />
 
         <div className="grid sm:grid-cols-2 gap-8 relative">
-          {expData.roles.map((role, idx) => (
+          {roles.map((role, idx) => (
             <div key={idx} className="relative">
               {/* Pin marker */}
               <div className="flex items-center gap-2 mb-3">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                <div className={`relative w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
                   role.isCurrent
                     ? 'bg-accentGreen/10 border-2 border-accentGreen'
                     : 'bg-accentBlue/10 border-2 border-accentBlue'

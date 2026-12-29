@@ -3,12 +3,25 @@
   "empty": { "en": "No active projects right now. Taking a break! ☕", "ja": "現在アクティブなプロジェクトはありません。休憩中！☕" },
   "projects": [
     {
-      "title": "Portfolio Website",
-      "type": "personal",
-      "description": "Building my developer portfolio with a VS Code-inspired theme.",
-      "tech": ["React", "TypeScript", "Tailwind CSS"],
-      "status": "in-progress",
-      "updatedOn": "2026-07-30"
+      "title": "Little Deen",
+      "type": "product",
+      "description": "An Islamic learning platform for children, with stories, Quran learning, daily Azkar, activities and quizzes.",
+      "tech": [],
+      "status": "in-progress"
+    },
+    {
+      "title": "VaultRAG",
+      "type": "product",
+      "description": "A privacy-focused RAG platform for asking questions of PDF documents, using locally hosted AI models.",
+      "tech": ["Spring Boot", "PostgreSQL + pgvector", "Ollama", "Next.js"],
+      "status": "in-progress"
+    },
+    {
+      "title": "Language Stories",
+      "type": "product",
+      "description": "A language-learning product built around original stories, including English and Japanese learning.",
+      "tech": [],
+      "status": "in-progress"
     }
   ]
 }

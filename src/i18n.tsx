@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
 export type Lang = 'en' | 'ja';
 
@@ -159,8 +159,29 @@ const I18nContext = createContext<I18nContextType>({
   t: (key: string) => key,
 });
 
+const LANG_STORAGE_KEY = 'hani-portfolio-lang';
+
+function getInitialLang(): Lang {
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === 'en' || stored === 'ja') return stored;
+  } catch {
+    // Storage can be unavailable (privacy mode, blocked cookies); fall back to default.
+  }
+  return 'en';
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en');
+  const [lang, setLang] = useState<Lang>(getInitialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore: the language still applies for this session.
+    }
+  }, [lang]);
 
   const toggleLang = () => {
     setLang((prev) => (prev === 'en' ? 'ja' : 'en'));

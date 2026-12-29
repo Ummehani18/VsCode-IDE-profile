@@ -110,7 +110,7 @@ export default function About() {
             {t('about.intro')}
           </p>
           <a
-            href="https://drive.google.com/file/d/11TOBFfM5j3-L7K4bn7Tfhoz47vIdWBDM/view?usp=sharing"
+            href="https://drive.google.com/file/d/1mwlb6FySCtdsIwEp0KWPBwTtDfGTdiYH/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-accentBlue text-[12px] hover:underline"

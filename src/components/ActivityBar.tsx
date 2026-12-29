@@ -11,7 +11,7 @@ interface Props {
 
 export default function ActivityBar({ activeView, onViewClick, onProfileClick, onPlayClick }: Props) {
   return (
-    <div className="w-11 shrink-0 flex flex-col items-center gap-1 py-3 border-r border-border bg-titlebar">
+    <div className="w-11 shrink-0 hidden md:flex flex-col items-center gap-1 py-3 border-r border-border bg-titlebar">
       <button
         onClick={() => onViewClick('explorer')}
         className={`p-2 rounded transition-colors ${
@@ -20,6 +20,7 @@ export default function ActivityBar({ activeView, onViewClick, onProfileClick, o
             : 'text-dim hover:text-main'
         }`}
         aria-label="Explorer"
+        aria-expanded={activeView === 'explorer'}
         title="Explorer"
       >
         <Files size={18} />

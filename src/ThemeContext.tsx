@@ -13,8 +13,12 @@ const STORAGE_KEY = 'hani-portfolio-theme';
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === 'dark' || stored === 'light' || stored === 'sofia') return stored;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light' || stored === 'sofia') return stored;
+  } catch {
+    // Storage can be unavailable (privacy mode, blocked cookies); fall back to default.
+  }
   return 'dark';
 }
 
@@ -23,7 +27,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem(STORAGE_KEY, theme);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // Ignore: the theme still applies for this session.
+    }
   }, [theme]);
 
   const setTheme = (next: Theme) => setThemeState(next);

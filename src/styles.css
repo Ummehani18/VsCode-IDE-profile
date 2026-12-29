@@ -164,3 +164,129 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* ============================================================
+   My Work / mobile navigation (additive; no existing rule above is changed)
+   Pattern: an opaque fallback first, then an enhancement inside a positive @supports block,
+   so browsers without color-mix() / backdrop-filter keep the fallback.
+   ============================================================ */
+
+/* Category accent: sets --tint for a section and everything inside it */
+.accent-blue { --tint: var(--accent-blue); }
+.accent-green { --tint: var(--accent-green); }
+.accent-purple { --tint: var(--accent-purple); }
+
+/* Project card surface: neutral panel with a solid accent edge (fallback) */
+.tint-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tint, var(--accent-blue));
+}
+
+/* Small label / status chip: outlined in the accent colour (fallback) */
+.tint-chip {
+  color: var(--tint, var(--accent-blue));
+  border: 1px solid var(--tint, var(--accent-blue));
+  background: transparent;
+}
+
+.tint-text { color: var(--tint, var(--accent-blue)); }
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .tint-card {
+    background: color-mix(in srgb, var(--tint, var(--accent-blue)) 7%, var(--bg-panel));
+    border-color: color-mix(in srgb, var(--tint, var(--accent-blue)) 30%, var(--border));
+    border-left-color: var(--tint, var(--accent-blue));
+  }
+  .tint-chip {
+    background: color-mix(in srgb, var(--tint, var(--accent-blue)) 12%, transparent);
+    border-color: color-mix(in srgb, var(--tint, var(--accent-blue)) 45%, transparent);
+  }
+}
+
+/* Mobile bottom navigation bar: opaque by default (fallback) */
+.glass-bar {
+  background: var(--bg-titlebar);
+  border-top: 1px solid var(--border);
+}
+
+/* Translucent glass only when BOTH color-mix() and backdrop blur are supported */
+@supports (background: color-mix(in srgb, red 50%, transparent)) and
+  ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar {
+    background: color-mix(in srgb, var(--bg-titlebar) 78%, transparent);
+    /* autoprefixer: ignore next */
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+/* Mobile only: size the app to the dynamic viewport so the bottom bar isn't hidden behind browser UI.
+   Below md only, and only where dvh is supported; desktop keeps h-screen (100vh). */
+@media (max-width: 767.98px) {
+  @supports (height: 100dvh) {
+    .app-root { height: 100dvh; }
+  }
+}
+
+/* ============================================================
+   Audio intro dialog (additive; same fallback-then-@supports pattern as above)
+   ============================================================ */
+.audio-backdrop { background: rgba(0, 0, 0, 0.6); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .audio-backdrop {
+    /* autoprefixer: ignore next */
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.audio-dialog { animation: audioIn 0.18s ease-out both; }
+@keyframes audioIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Thin accent strip along the top edge of the dialog */
+.audio-accent-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+}
+
+/* Visualizer stage (fallback: plain editor surface) */
+.audio-stage {
+  background: var(--bg-editor);
+  border: 1px solid var(--border);
+}
+
+/* Visualizer bars: dim while idle, bright and moving while playing */
+.audio-bar {
+  background: var(--accent-blue);
+  opacity: 0.35;
+  transform-origin: bottom;
+  transition: opacity 0.2s ease, height 0.3s ease;
+}
+.audio-bar.is-playing {
+  opacity: 0.9;
+  animation: audioEq 0.9s ease-in-out infinite alternate;
+}
+@keyframes audioEq {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+/* Stop button hover (fallback: editor surface) */
+.audio-stop:hover { background: var(--bg-editor); }
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .audio-stage {
+    background: color-mix(in srgb, var(--accent-blue) 6%, var(--bg-editor));
+    border-color: color-mix(in srgb, var(--accent-blue) 25%, var(--border));
+  }
+  .audio-stop:hover { background: color-mix(in srgb, var(--accent-red) 12%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-dialog,
+  .audio-bar.is-playing { animation: none; }
+}

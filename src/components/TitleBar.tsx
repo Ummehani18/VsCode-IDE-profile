@@ -1,12 +1,14 @@
-import { Play } from 'lucide-react';
+import { Files, Play } from 'lucide-react';
 import ThemeSwitcher from './ThemeSwitcher';
 import { useI18n } from '../i18n';
 
 interface Props {
   onPlayClick?: () => void;
+  onExplorerClick?: () => void;
+  explorerOpen?: boolean;
 }
 
-export default function TitleBar({ onPlayClick }: Props) {
+export default function TitleBar({ onPlayClick, onExplorerClick, explorerOpen = false }: Props) {
   const { lang, toggleLang } = useI18n();
 
   return (
@@ -17,6 +19,17 @@ export default function TitleBar({ onPlayClick }: Props) {
           <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
           <span className="w-3 h-3 rounded-full bg-[#28c840]" />
         </div>
+        {/* Mobile-only: the Explorer is an overlay below 768px, so give it a labelled entry point */}
+        <button
+          type="button"
+          onClick={onExplorerClick}
+          className="md:hidden flex items-center gap-1.5 px-2 py-0.5 rounded border border-border text-[11px] text-dim hover:text-main hover:border-accentBlue transition-colors"
+          aria-label="Toggle Explorer navigation"
+          aria-expanded={explorerOpen}
+        >
+          <Files size={13} />
+          <span className="max-[399px]:sr-only">Explorer</span>
+        </button>
       </div>
 
 
@@ -31,7 +44,7 @@ export default function TitleBar({ onPlayClick }: Props) {
         </button>
         <button
           onClick={onPlayClick}
-          className="hover:text-main transition-colors"
+          className="hidden md:inline-flex hover:text-main transition-colors"
           aria-label="Hear from me"
           title="Hear from me"
         >

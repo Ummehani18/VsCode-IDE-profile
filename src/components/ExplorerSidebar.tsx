@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export type PageId = 'home' | 'how-i-work';
+export type PageId = 'home' | 'my-work' | 'how-i-work';
 
 export interface SectionItem {
   id: string;
@@ -59,7 +59,7 @@ export default function ExplorerSidebar({
       />
 
       {/* Sidebar */}
-      <div className="fixed left-11 top-9 bottom-0 w-60 z-50 md:relative md:left-auto md:top-auto md:bottom-auto md:z-auto shrink-0 border-r border-border bg-sidebar overflow-y-auto">
+      <div className="fixed left-0 top-9 bottom-0 w-60 z-50 md:relative md:left-auto md:top-auto md:bottom-auto md:z-auto shrink-0 border-r border-border bg-sidebar overflow-y-auto">
         <div className="flex items-center justify-between px-3 py-2">
           <span className="text-[11px] tracking-wider text-dim">EXPLORER</span>
           <button
@@ -117,6 +117,17 @@ export default function ExplorerSidebar({
                     ))}
                   </div>
                 )}
+
+                {/* My Work page */}
+                <div
+                  onClick={() => handlePageClick('my-work')}
+                  className={`file-item rounded px-1.5 py-1 -ml-1.5 cursor-pointer flex items-center gap-1.5 ${
+                    activePage === 'my-work' ? 'active' : ''
+                  }`}
+                >
+                  <span className="text-[10px]">🗂️</span>
+                  <span>myWork.tsx</span>
+                </div>
 
                 {/* How I Work page */}
                 <div

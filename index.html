@@ -20,6 +20,20 @@
     <link rel="dns-prefetch" href="https://api.github.com" />
 
     <title>Umme Hani — Full-Stack Developer Portfolio</title>
+
+    <!-- Apply the saved theme and language before first paint (avoids a dark/English flash).
+         Keys must match ThemeContext.tsx and i18n.tsx. -->
+    <script>
+      try {
+        var t = localStorage.getItem('hani-portfolio-theme');
+        if (t === 'dark' || t === 'light' || t === 'sofia') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        if (localStorage.getItem('hani-portfolio-lang') === 'ja') {
+          document.documentElement.lang = 'ja';
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

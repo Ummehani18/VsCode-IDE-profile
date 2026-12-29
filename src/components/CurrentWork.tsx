@@ -19,12 +19,24 @@ const statusLabels: Record<string, string> = {
 const typeIcons: Record<string, string> = {
   client: '💼',
   personal: '🛠️',
+  product: '🚀',
 };
+
+type Project = {
+  title: string;
+  type: string;
+  description: string;
+  tech: string[];
+  status: string;
+  /** ISO date; the "Updated on" line is shown only when set. */
+  updatedOn?: string;
+};
+const projects = workData.projects as Project[];
 
 export default function CurrentWork() {
   const { lang } = useI18n();
 
-  if (workData.projects.length === 0) {
+  if (projects.length === 0) {
     return (
       <div className="rounded-lg border border-border p-4">
         <div className="font-semibold flex items-center gap-2 mb-2">{get(workData.title as LangStr, lang)}</div>
@@ -34,11 +46,18 @@ export default function CurrentWork() {
   }
 
   return (
-    <div className="rounded-lg border border-border p-4">
+    <div className="shrink-0 rounded-lg border border-border p-4">
       <div className="font-semibold flex items-center gap-2 mb-3">{get(workData.title as LangStr, lang)}</div>
 
-      <div className="space-y-3">
-        {workData.projects.map((project) => (
+      {/* Internal scrolling: the heading stays put and the project list scrolls inside the card.
+          tabIndex makes it keyboard-scrollable, since the entries contain no focusable elements. */}
+      <div
+        className="space-y-3 max-h-[280px] overflow-y-auto overscroll-contain pr-1 rounded-md focus:outline-none focus-visible:ring-1 focus-visible:ring-accentBlue"
+        role="region"
+        aria-label={get(workData.title as LangStr, lang)}
+        tabIndex={0}
+      >
+        {projects.map((project) => (
           <div
             key={project.title}
             className="rounded-md bg-editor border border-border p-3"
@@ -52,20 +71,24 @@ export default function CurrentWork() {
                 {statusLabels[project.status] || project.status}
               </span>
             </div>
-            <p className="text-muted text-[11.5px] leading-snug mb-2">{project.description}</p>
-            <div className="flex flex-wrap gap-1 mb-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="px-1.5 py-0.5 rounded text-[10px] bg-panel border border-border text-dim"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="text-dim text-[10px]">
-              Updated on {new Date(project.updatedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            </div>
+            <p className="text-muted text-[11.5px] leading-snug">{project.description}</p>
+            {project.tech.length > 0 && (
+              <div className="flex flex-wrap gap-1 mt-2">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="px-1.5 py-0.5 rounded text-[10px] bg-panel border border-border text-dim"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+            {project.updatedOn && (
+              <div className="text-dim text-[10px] mt-2">
+                Updated on {new Date(project.updatedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </div>
+            )}
           </div>
         ))}
       </div>
